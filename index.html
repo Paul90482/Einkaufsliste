@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Einkaufsliste</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="apple-touch-icon" href="icon.png">
+  <link rel="icon" href="icon.png">
+  <!-- vor dem ersten Zeichnen, sonst blitzt beim Start das falsche Design auf -->
+  <script>document.documentElement.style.colorScheme = localStorage.getItem('theme') ?? '';</script>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <h1>Einkaufsliste</h1>
+    <button id="openMeals">Essen</button>
+    <button id="openSettings" aria-label="Einstellungen">⚙&#xFE0E;</button>
+  </header>
+  <nav id="areas" aria-label="Bereiche"></nav>
+  <form id="add">
+    <input id="entry" aria-label="Neuer Artikel" placeholder="z. B. 2 l Milch" autocomplete="off" enterkeyhint="done" required>
+    <button>Hinzufügen</button>
+  </form>
+  <div id="suggestions" role="group" aria-label="Vorschläge"></div>
+  <p id="empty">Noch nichts auf der Liste.</p>
+  <ul id="list"></ul>
+  <button id="finish">Einkauf beenden</button>
+  <input type="file" id="restoreFile" accept=".json,application/json" aria-label="Sicherungsdatei" hidden>
+  <dialog id="settings" aria-labelledby="settingsTitle">
+    <form method="dialog">
+      <h2 id="settingsTitle">Einstellungen</h2>
+      <label>Design <select id="theme">
+        <option value="">Automatisch</option>
+        <option value="light">Hell</option>
+        <option value="dark">Dunkel</option>
+      </select></label>
+      <button type="submit" id="renameArea">Bereich umbenennen</button>
+      <button type="submit" id="deleteArea">Bereich löschen</button>
+      <button type="submit" id="save">Daten sichern</button>
+      <button type="submit" id="restore">Wiederherstellen</button>
+      <button type="button" class="close">Schließen</button>
+    </form>
+  </dialog>
+  <dialog id="edit" aria-label="Artikel bearbeiten">
+    <form method="dialog">
+      <label>Name <input id="editName" autocomplete="off" required></label>
+      <label>Menge <input id="editQty" autocomplete="off"></label>
+      <label>Bereich <select id="editArea"></select></label>
+      <label id="editCategoryRow">Kategorie <select id="editCategory"></select></label>
+      <button>Speichern</button>
+      <button type="button" class="close">Abbrechen</button>
+    </form>
+  </dialog>
+  <dialog id="meals" aria-labelledby="mealsTitle">
+    <h2 id="mealsTitle">Essen</h2>
+    <p id="noMeals">Noch kein Essen angelegt.</p>
+    <ul id="mealList"></ul>
+    <button id="newMeal">Neues Essen</button>
+    <button class="close">Schließen</button>
+  </dialog>
+  <dialog id="pick" aria-labelledby="pickTitle">
+    <form method="dialog">
+      <h2 id="pickTitle"></h2>
+      <p>Abwählen, was schon da ist.</p>
+      <ul id="pickList"></ul>
+      <button>Auf die Liste</button>
+      <button type="button" class="close">Abbrechen</button>
+    </form>
+  </dialog>
+  <dialog id="mealEdit" aria-label="Essen bearbeiten">
+    <form method="dialog">
+      <label>Name <input id="mealName" autocomplete="off" required></label>
+      <h2>Zutaten</h2>
+      <ul id="ingredients"></ul>
+      <button type="button" id="addIngredient">Zutat hinzufügen</button>
+      <button>Speichern</button>
+      <button type="button" class="close">Abbrechen</button>
+    </form>
+  </dialog>
+</body>
+</html>
